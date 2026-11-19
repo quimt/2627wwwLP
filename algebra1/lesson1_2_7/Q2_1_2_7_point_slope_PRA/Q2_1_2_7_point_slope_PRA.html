@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>ALG-1 Checkpoint 1.2.7</title>
+    <title>ALG-1 Checkpoint 1.2.8</title>
 
     <script>
       (function() {
@@ -35,6 +35,15 @@ window.MathJax = {
     }
   }
 };
+
+window.addEventListener('load', () => {
+  window.addEventListener('beforeprint', () => {
+    if (window.MathJax && window.MathJax.typeset) {
+      window.MathJax.typesetClear();
+      window.MathJax.typeset(); // Forces a synchronous render block
+    }
+  });
+});
 </script>
 <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
